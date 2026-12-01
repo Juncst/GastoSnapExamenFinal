@@ -1,0 +1,34 @@
+# Dependencias
+node_modules/
+
+# Archivos compilados
+dist/
+*.tsbuildinfo
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Fotografias de los recibos
+uploads/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Archivos temporales
+.cache/
+*.tmp
+*.bak
+
+# Visual Studio Code
+.vscode/
+.history/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
