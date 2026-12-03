@@ -91,3 +91,20 @@ Thumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 UserInterfaceState.xcuserstate
+
+# Recibos locales y configuración de servicios Android
+/recibos-prueba/
+/mobile/android/app/google-services.json
+
+# Archivos de revision
+Revision_GastoSnap.diff
+
+# Certificados y claves adicionales
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Archivos de Java
+*.class
+*.hprof

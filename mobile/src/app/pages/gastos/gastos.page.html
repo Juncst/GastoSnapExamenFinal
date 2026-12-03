@@ -1,13 +1,90 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>gastos</ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      Mis gastos
+      <small>{{ nombre ? nombre + ' | ' : '' }}Carné: 1005</small>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="salir()" [disabled]="cargando || eliminando || saliendo">Cerrar sesión</ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">gastos</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <div class="listado">
+    <ion-card>
+      <ion-card-content>
+        <p>Total acumulado</p>
+        <strong class="total">Q{{ total | number: '1.2-2' }}</strong>
+        <ion-select
+          label="Categoría"
+          labelPlacement="stacked"
+          [value]="categoria"
+          (ionChange)="categoria = $event.detail.value"
+        >
+          <ion-select-option value="">Todas</ion-select-option>
+          @for (opcion of categorias; track opcion) {
+          <ion-select-option [value]="opcion">{{ opcion }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-card-content>
+    </ion-card>
+
+    @if (cargando || eliminando) {
+    <p class="ion-text-center" role="status">{{ eliminando ? 'Eliminando gasto…' : 'Consultando gastos…' }}</p>
+    } @if (errorConsulta) {
+    <p class="ion-text-center">No se pudieron cargar los gastos.</p>
+    <ion-button expand="block" fill="outline" (click)="cargar()">Reintentar</ion-button>
+    } @else if (!cargando && gastosVisibles.length === 0) {
+    <p class="ion-text-center">{{ categoria ? 'No hay gastos para esta categoría.' : 'No hay gastos registrados.' }}</p>
+    } @else {
+    <ion-list>
+      @for (gasto of gastosVisibles; track gasto.id) {
+      <ion-card>
+        <ion-item lines="none">
+          @if (fotos[gasto.id]; as foto) {
+          <img slot="start" class="recibo" [src]="foto" alt="Recibo del gasto" />
+          }
+          <div class="detalle">
+            <h2>{{ gasto.descripcion }}</h2>
+            <p>Q{{ gasto.monto | number: '1.2-2' }} · {{ gasto.fecha }}</p>
+            <ion-chip color="secondary">{{ gasto.categoria }}</ion-chip>
+          </div>
+        </ion-item>
+        <ion-card-content class="acciones">
+          <ion-button
+            size="small"
+            fill="clear"
+            color="danger"
+            [disabled]="cargando || eliminando || saliendo"
+            (click)="porEliminar = gasto"
+            >Eliminar</ion-button
+          >
+        </ion-card-content>
+      </ion-card>
+      }
+    </ion-list>
+    }
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/nuevo-gasto" aria-label="Nuevo gasto" [disabled]="cargando || eliminando || saliendo">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>
+
+<ion-alert
+  [isOpen]="!!porEliminar"
+  header="Eliminar gasto"
+  message="¿Deseas eliminar este gasto?"
+  [buttons]="botonesConfirmacion"
+  (didDismiss)="confirmarEliminacion($event.detail.role)"
+></ion-alert>
+<ion-toast
+  [isOpen]="!!aviso"
+  [message]="aviso?.mensaje"
+  [color]="aviso?.color"
+  [duration]="3000"
+  (didDismiss)="aviso = null"
+></ion-toast>

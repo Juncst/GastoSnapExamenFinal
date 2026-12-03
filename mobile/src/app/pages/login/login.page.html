@@ -1,13 +1,51 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>login</ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>GastoSnap</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">login</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-content>
+      <h1>Iniciar sesión</h1>
+      <form #formulario="ngForm" (ngSubmit)="entrar(formulario)">
+        <ion-input
+          label="Correo electrónico"
+          labelPlacement="stacked"
+          fill="outline"
+          type="email"
+          name="correo"
+          autocomplete="email"
+          [(ngModel)]="correo"
+          #campoCorreo="ngModel"
+          required
+          email
+        ></ion-input>
+        @if (campoCorreo.touched && campoCorreo.invalid) {
+        <p class="error">Ingrese un correo válido.</p>
+        }
+
+        <ion-input
+          label="Contraseña"
+          labelPlacement="stacked"
+          fill="outline"
+          type="password"
+          name="password"
+          autocomplete="current-password"
+          [(ngModel)]="password"
+          #campoPassword="ngModel"
+          required
+          minlength="6"
+        ></ion-input>
+        @if (campoPassword.touched && campoPassword.invalid) {
+        <p class="error">Ingrese una contraseña de al menos 6 caracteres.</p>
+        }
+
+        <ion-button expand="block" type="submit" [disabled]="formulario.invalid || cargando"> Entrar </ion-button>
+      </form>
+      <ion-button expand="block" fill="clear" routerLink="/registro">Crear cuenta</ion-button>
+    </ion-card-content>
+  </ion-card>
 </ion-content>
+
+<ion-toast [isOpen]="!!error" [message]="error" color="danger" [duration]="3000" (didDismiss)="error = ''"></ion-toast>

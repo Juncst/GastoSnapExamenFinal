@@ -5,17 +5,11 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-
   <ion-card>
     <ion-card-content>
-
       <h1>Crear cuenta</h1>
 
-      <form
-        #formulario="ngForm"
-        (ngSubmit)="registrar(formulario)"
-      >
-
+      <form #formulario="ngForm" (ngSubmit)="registrar(formulario)">
         <!-- Nombre -->
         <ion-input
           label="Nombre"
@@ -25,16 +19,17 @@
           [(ngModel)]="nombre"
           #campoNombre="ngModel"
           required
-          maxlength="100">
+          maxlength="100"
+        >
         </ion-input>
 
         @if (campoNombre.touched && !nombre.trim()) {
-          <p class="error">El nombre es obligatorio.</p>
+        <p class="error">El nombre es obligatorio.</p>
         }
 
         <!-- Correo -->
         <ion-input
-          label="Correo electronico"
+          label="Correo electrónico"
           labelPlacement="stacked"
           fill="outline"
           type="email"
@@ -42,11 +37,12 @@
           [(ngModel)]="correo"
           #campoCorreo="ngModel"
           required
-          email>
+          email
+        >
         </ion-input>
 
         @if (campoCorreo.touched && campoCorreo.invalid) {
-          <p class="error">Ingrese un correo válido.</p>
+        <p class="error">Ingrese un correo válido.</p>
         }
 
         <!-- Contraseña -->
@@ -59,13 +55,12 @@
           [(ngModel)]="password"
           #campoPassword="ngModel"
           required
-          minlength="6">
+          minlength="6"
+        >
         </ion-input>
 
         @if (campoPassword.touched && campoPassword.invalid) {
-          <p class="error">
-            La contraseña debe tener al menos 6 caracteres.
-          </p>
+        <p class="error">La contraseña debe tener al menos 6 caracteres.</p>
         }
 
         <!-- Confirmación de contraseña -->
@@ -77,18 +72,15 @@
           name="confirmarPassword"
           [(ngModel)]="confirmarPassword"
           #campoConfirmar="ngModel"
-          required>
+          required
+        >
         </ion-input>
 
-        @if (campoConfirmar.touched) {
-
-          @if (!confirmarPassword) {
-            <p class="error">Confirme la contraseña.</p>
-          } @else if (password !== confirmarPassword) {
-            <p class="error">Las contraseñas no coinciden.</p>
-          }
-
-        }
+        @if (campoConfirmar.touched) { @if (!confirmarPassword) {
+        <p class="error">Confirme la contraseña.</p>
+        } @else if (password !== confirmarPassword) {
+        <p class="error">Las contraseñas no coinciden.</p>
+        } }
 
         <ion-button
           expand="block"
@@ -97,20 +89,13 @@
             formulario.invalid ||
             !nombre.trim() ||
             password !== confirmarPassword
-          ">
+          "
+        >
           Registrarme
         </ion-button>
-
       </form>
 
-      <ion-button
-        expand="block"
-        fill="clear"
-        (click)="irLogin()">
-        Ya tengo una cuenta
-      </ion-button>
-
+      <ion-button expand="block" fill="clear" (click)="irLogin()"> Ya tengo una cuenta </ion-button>
     </ion-card-content>
   </ion-card>
-
 </ion-content>

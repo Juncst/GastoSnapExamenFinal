@@ -1,0 +1,25 @@
+ion-card {
+  max-width: 520px;
+  margin: 12px auto;
+}
+
+ion-input,
+ion-select,
+ion-textarea,
+ion-button,
+.fecha {
+  margin-top: 18px;
+}
+
+ion-datetime {
+  margin: 6px auto 0;
+  border: 1px solid var(--ion-color-secondary);
+  border-radius: 8px;
+}
+
+.vista-previa {
+  display: block;
+  max-height: 220px;
+  margin: 12px auto;
+  border-radius: 8px;
+}

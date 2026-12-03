@@ -1,0 +1,49 @@
+.listado {
+  max-width: 620px;
+  margin: auto;
+  padding-bottom: 76px;
+}
+
+ion-title small {
+  display: block;
+  font-size: 0.8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+ion-card {
+  margin: 0 0 12px;
+}
+
+.total {
+  display: block;
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.detalle {
+  padding-block: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.detalle h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.detalle p {
+  margin: 0;
+}
+
+.recibo {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.acciones {
+  padding-block: 0 6px;
+  text-align: right;
+}

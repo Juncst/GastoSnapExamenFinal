@@ -1,13 +1,110 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>nuevo-gasto</ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/gastos" text="Volver" [disabled]="guardando || capturando"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nuevo gasto</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">nuevo-gasto</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-content>
+      <form [formGroup]="formulario" (ngSubmit)="guardar()">
+        <ion-input
+          label="Descripción"
+          labelPlacement="stacked"
+          fill="outline"
+          formControlName="descripcion"
+          maxlength="50"
+        ></ion-input>
+        @if (campos.descripcion.touched && campos.descripcion.invalid) {
+        <p class="error">
+          {{ campos.descripcion.hasError('required') ? 'Ingrese una descripción.' : 'Use entre 3 y 50 caracteres.' }}
+        </p>
+        }
+
+        <ion-input
+          label="Monto (Q)"
+          labelPlacement="stacked"
+          fill="outline"
+          formControlName="monto"
+          type="number"
+          inputmode="decimal"
+          min="0.01"
+          step="0.01"
+        ></ion-input>
+        @if (campos.monto.touched && campos.monto.invalid) {
+        <p class="error">
+          @if (campos.monto.hasError('required')) { Ingrese el monto. } @else if (campos.monto.hasError('max')) { El
+          monto máximo es Q9,999,999,999.99. } @else { Ingrese un monto mayor a cero con hasta dos decimales. }
+        </p>
+        }
+
+        <ion-select label="Categoría" labelPlacement="stacked" fill="outline" formControlName="categoria">
+          @for (categoria of categorias; track categoria) {
+          <ion-select-option [value]="categoria">{{ categoria }}</ion-select-option>
+          }
+        </ion-select>
+        @if (campos.categoria.touched && campos.categoria.invalid) {
+        <p class="error">Seleccione una categoría.</p>
+        }
+
+        <p id="etiqueta-fecha" class="fecha">Fecha del gasto</p>
+        <ion-datetime
+          aria-labelledby="etiqueta-fecha"
+          presentation="date"
+          locale="es-GT"
+          formControlName="fecha"
+          [max]="fechaMaxima"
+        ></ion-datetime>
+        @if (campos.fecha.touched && campos.fecha.invalid) {
+        <p class="error">
+          {{ campos.fecha.hasError('futura') ? 'La fecha no puede ser futura.' : 'Seleccione una fecha.' }}
+        </p>
+        }
+
+        <ion-textarea
+          [label]="campos.categoria.value === 'Otros' ? 'Nota (obligatoria)' : 'Nota (opcional)'"
+          labelPlacement="stacked"
+          fill="outline"
+          formControlName="nota"
+          maxlength="150"
+        ></ion-textarea>
+        @if (campos.nota.touched && campos.nota.invalid) {
+        <p class="error">
+          {{ campos.nota.hasError('maxlength') ? 'La nota admite hasta 150 caracteres.' : 'Ingrese una nota para la
+          categoría Otros.' }}
+        </p>
+        }
+
+        <ion-button
+          expand="block"
+          fill="outline"
+          type="button"
+          (click)="tomarFoto()"
+          [disabled]="capturando || guardando"
+        >
+          {{ foto ? 'Volver a tomar fotografía' : 'Tomar fotografía del recibo' }}
+        </ion-button>
+        @if (vistaPrevia) {
+        <img class="vista-previa" [src]="vistaPrevia" alt="Vista previa del recibo" />
+        } @if (faltaFoto) {
+        <p class="error">La fotografía es obligatoria desde Q100.00.</p>
+        }
+
+        <ion-button expand="block" type="submit" [disabled]="formulario.invalid || faltaFoto || guardando || capturando"
+          >Guardar</ion-button
+        >
+      </form>
+    </ion-card-content>
+  </ion-card>
 </ion-content>
+
+<ion-toast
+  [isOpen]="!!aviso"
+  [message]="aviso?.mensaje"
+  [color]="aviso?.color"
+  [duration]="3000"
+  (didDismiss)="aviso = null"
+></ion-toast>

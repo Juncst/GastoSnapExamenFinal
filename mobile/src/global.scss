@@ -25,13 +25,37 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+ion-card {
+  border-radius: 10px;
+}
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+ion-card-content,
+ion-item {
+  color: var(--ion-text-color);
+}
+
+ion-title,
+ion-card-content h1 {
+  font-weight: 600;
+}
+
+ion-input,
+ion-select,
+ion-textarea {
+  --highlight-color-valid: var(--gastosnap-validacion);
+  --highlight-color-invalid: var(--gastosnap-error);
+  --color: var(--ion-text-color);
+}
+
+ion-input::part(label),
+ion-select::part(label),
+ion-textarea::part(label) {
+  color: var(--ion-text-color);
+  font-weight: 600;
+}
+
+.error {
+  color: var(--gastosnap-error);
+  font-size: 0.85rem;
+  margin: 6px 0;
+}
