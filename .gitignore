@@ -1,34 +1,93 @@
-# Dependencias
+# Dependencias de Node.js
 node_modules/
-
-# Archivos compilados
-dist/
-*.tsbuildinfo
 
 # Variables de entorno
 .env
 .env.*
 !.env.example
 
-# Fotografias de los recibos
-uploads/
+# Fotografias del backend
+backend/uploads/
+
+# Archivos compilados
+dist/
+build/
+www/
+out-tsc/
+bazel-out/
+*.tsbuildinfo
+
+# Ionic y Angular
+.angular/
+.ionic/
+.nx/
+.sass-cache/
+/mobile/.sourcemaps
+/mobile/.versions
+/mobile/platforms/
+/mobile/plugins/
+/mobile/typings/
+/mobile/connect.lock
+
+# Android Studio y Gradle
+.idea/
+.gradle/
+.kotlin/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+*.apk
+*.aab
+
+# Archivos generados por Capacitor
+mobile/android/app/src/main/assets/public/
+mobile/android/app/src/main/assets/capacitor.config.json
+mobile/android/app/src/main/assets/capacitor.plugins.json
+
+# Certificados y claves privadas
+*.jks
+*.keystore
+keystore.properties
+
+# Pruebas
+coverage/
+test-results/
+playwright-report/
+blob-report/
+/mobile/playwright/.cache/
 
 # Logs
 *.log
+log.txt
 npm-debug.log*
+yarn-error.log*
+
+# Editores de codigo
+.vscode/
+.history/
+.project
+.classpath
+.c9/
+.settings/
+*.launch
+*.sublime-project
+*.sublime-workspace
 
 # Archivos temporales
 .cache/
+.tmp
+tmp/
 *.tmp
+*.tmp.*
 *.bak
+*~
+*.sw[mnpcod]
 
-# Visual Studio Code
-.vscode/
-.history/
-
-# Windows
+# Archivos del sistema operativo
+.DS_Store
 Thumbs.db
 Desktop.ini
-
-# macOS
-.DS_Store
+$RECYCLE.BIN/
+UserInterfaceState.xcuserstate
